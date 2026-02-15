@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "SN Pro", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        body {
+            min-height: 70vh;
+            background-size: 200% 200%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 3px;
+            margin: auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: #424b54;
+            border-radius: 30px;
+            width: 98%;
+            height: auto;
+            padding: 1%;
+            box-shadow: 4px 8px 8px 0 rgba(0, 0, 0, 0.2);
+            color: #fff;
+        }
+
+        .right a {
+            text-decoration: none;
+            color: white;
+            margin: 10px;
+        }
+
+        .right a:hover {
+            transform: scale(1.1);
+            transition: .5s;
+            border-bottom: 2px solid white;
+            padding-bottom: 1%;
+        }
+
+
+
+        nav #toggler {
+            display: none;
+        }
+
+        nav .fa-bars {
+            font-size: 1.5rem;
+            color: #fff;
+            display: none;
+            padding: 2%;
+        }
+
+
+        nav {
+            border: 1px solid #dad7cd;
+            background-color: #424b54;
+        }
+
+
+        .contact-container {
+            max-width: 100%;
+            width: 100%;
+            background-color: #93a8ac;
+            border-radius: 22px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            margin-top: 70px;
+            margin-bottom: 20px;
+            border-radius: 150px;
+            padding: 55px;
+            color: #333;
+        }
+
+        .contact-info {
+            padding: 55px;
+            width: 50%;
+        }
+
+        .contact-info h2 {
+            font-size: 50px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin: 10px;
+        }
+
+        .contact-info p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 16px;
+            color: #424b54;
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #fff;
+            color: #424b54;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .socials a:hover {
+            transform: translateY(-5px);
+            background: #f1f1f1;
+        }
+
+        .contact-form {
+            padding: 50px;
+            width: 50%;
+        }
+
+        .contact-form h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .input {
+            margin-bottom: 20px;
+        }
+
+        .input input,
+        .input textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input input:focus,
+        .input textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        textarea {
+            resize: none;
+            height: 130px;
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background-color: #424b54;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            width: 100%;
+            height: fit-content;
+            text-align: center;
+            background-color: #424b54;
+            color: #fff;
+            padding: 4%;
+            border-top-left-radius: 150px;
+            border-top-right-radius: 150px;
+            box-shadow: 4px 8px 8px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        footer i {
+            font-size: 15px;
+            color: #fff;
+            margin: 2px;
+            padding: 10px;
+        }
+
+        #d:hover {
+            color: teal;
+        }
+
+        @media(max-width:500px) {
+
+            nav .fa-bars {
+                display: block;
+            }
+
+            .right a {
+                color: #424b54;
+                margin: 10px;
+            }
+
+            nav .right {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 50%;
+                background: #eee;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                display: none;
+            }
+
+            nav #toggler:checked~.right {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                display: block;
+            }
+
+            nav .right a {
+                margin: 1rem;
+                padding: 1rem;
+                background: #fff;
+                border: .1rem solid rgba(0, 0, 0, 0.1);
+                display: block;
+            }
+
+            .contact-container {
+                display: inline-block;
+                padding: 3%;
+            }
+
+            .contact-info {
+                 padding: 30px;
+                width: auto;
+                text-align: center;
+            }
+
+            .info-item {
+                justify-content: left;
+            }
+
+            .contact-form {
+               
+                width: auto;
+            }
+
+            .socials {
+                justify-content: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <nav>
+            <input type="checkbox" name="" id="toggler">
+            <label for="toggler" class="fas fa-bars"></label>
+
+            <div class="left">Harshita Verma</div>
+            <div class="right">
+                <a href="index.html">Home</a>
+                <a href="index.html">About</a>
+                <a href="project.html">Projects</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>I’m open to internships, freelance work, and exciting collaborations. Feel free to drop a message
+                anytime.</p>
+
+            <div class="info-item">
+                <i class="fas fa-envelope"><a href=""></a></i>
+                <span>harshitaverma2176@gmail.com</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"><a href="tel:918696163955"></a></i>
+                <span>+91 1234567890</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-location-dot"><a href=""></a></i>
+                <span>Pushkar Rajasthan,India</span>
+            </div>
+            <div class="socials">
+                <a href="https://www.linkedin.com/in/harshita-verma-787511373/"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/Harshitaverma21"><i class="fa-brands fa-github"></i></a>
+                <a href="https//wa.me//918696163955"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.snapchat.com/web"><i class="fa-brands fa-snapchat"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Contact Me</h2>
+
+            <form>
+                <div class="input">
+                    <input type="text" placeholder="Your Name" required />
+                </div>
+                <div class="input">
+                    <input type="email" placeholder="Your Email" required />
+                </div>
+                <div class="input">
+                    <textarea placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <a id="d" href="https://www.dezyneecole.com/"> Dezyne College Ajmer</a><br>
+        <a href="tel:918696163955"><i class="fa fa-phone"></i></a>
+        <a href="https://github.com/Harshitaverma21"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harshita-verma-787511373/"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https//wa.me//918696163955"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.snapchat.com/web"><i class="fa-brands fa-snapchat"></i></a>
+        <br>&copy;All Rights Reserved <br>Designed and Developed By Harshita Verma <br>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "SN Pro", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+            }
+
+        body {
+            min-height: 70vh;
+            width: 100%;
+            background-color: #93a8ac;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 3px;
+            margin: auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: #424b54;
+            border-radius: 30px;
+            width: 98%;
+            height: auto;
+            padding: 1%;
+            color: #fff;
+            box-shadow: 4px 8px 8px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .right a {
+            text-decoration: none;
+            color: white;
+            margin: 10px;
+        }
+
+        .right a:hover {
+            transform: scale(1.1);
+            transition: .5s;
+            border-bottom: 2px solid white;
+            padding-bottom: 1%;
+        }
+
+        nav #toggler {
+            display: none;
+        }
+
+        nav .fa-bars {
+            font-size: 1.5rem;
+            color: #fff;
+            display: none;
+            padding: 2%;
+        }
+
+
+        nav {
+            border: 1px solid #dad7cd;
+            background-color: #424b54;
+        }
+
+        .projects-section {
+            color: #fff;
+            margin-top: 70px;
+            margin-bottom: 20px;
+
+        }
+
+        .container {
+            width: 90%;
+            background-color: #fff;
+            padding: 100px 10%;
+            color: #fff;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            border-radius: 40px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #424b54;
+        }
+
+        .section-header p {
+            color: #424b54;
+            margin-top: 10px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            position: relative;
+            background-color: #cbd5e1;
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .project-overlay {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            top: -50px;
+            right: -50px;
+            opacity: 0.4;
+        }
+
+        .project-card h3 {
+            color: #424b54;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #424b54;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            margin-bottom: 20px;
+        }
+
+        .tech-stack span {
+            display: inline-block;
+            background: #1e293b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 5px 5px 0 0;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-right: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #93a8ac;
+            font-weight: 600;
+            transition: 0.3s;
+            color: #fff;
+        }
+
+        .project-links a.github {
+            background: transparent;
+            border: 1px solid #424b54;
+            color: #424b54;
+        }
+
+        .project-links a:hover {
+            opacity: 0.8;
+        }
+
+        footer {
+            width: 100%;
+            height: fit-content;
+            text-align: center;
+            background-color: #424b54;
+            color: #fff;
+            padding: 4%;
+            border-top-left-radius: 150px;
+            border-top-right-radius: 150px;
+            box-shadow: 4px 8px 8px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        footer a {
+            color: #dad7cd;
+            text-decoration: none;
+        }
+
+        footer i {
+            font-size: 15px;
+            color: #fff;
+            margin: 2px;
+            padding: 10px;
+        }
+
+        #d:hover {
+            color: teal;
+        }
+
+        @media(max-width:500px) {
+
+            nav .fa-bars {
+                display: block;
+            }
+
+            .right a {
+                color: #424b54;
+                margin: 10px;
+            }
+
+            nav .right {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 50%;
+                background: #eee;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                display: none;
+            }
+
+            nav #toggler:checked~.right {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                display: block;
+            }
+
+            nav .right a {
+                margin: 1rem;
+                padding: 1rem;
+                background: #fff;
+                border: .1rem solid rgba(0, 0, 0, 0.1);
+                display: block;
+            }
+
+            .container{
+                width: auto;
+            }
+
+            .section-header h2 {
+                font-size: 1.9rem;
+            }
+
+            .section-header p {
+                font-size: 0.95rem;
+            }
+
+            .projects-grid {
+                width: auto;
+                gap: 20px;
+            }
+
+            .project-card {
+                width: auto;
+                padding: 22px;
+            }
+
+            .project-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .project-card p {
+                font-size: 0.9rem;
+            }
+
+            .project-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .project-links a {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <nav>
+            <input type="checkbox" name="" id="toggler">
+            <label for="toggler" class="fas fa-bars"></label>
+
+            <div class="left">Harshita Verma</div>
+            <div class="right">
+                <a href="index.html">Home</a>
+                <a href="index.html">About</a>
+                <a href="Projects.html">Projects</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Some of the work I’ve built with passion, precision, and clean code.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-overlay"></div>
+                    <img src="weewardrobe.jpg" alt="" height="150px" width="100%">
+                    <h3>Portfolio Website</h3>
+                    <p>
+                        A kids clothing website designed with clean UI, smooth animations,
+                        and modern layout techniques. Built to showcase skills, projects, and resume professionally.
+                    </p>
+                    <div class="tech-stack">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" target="_blank" class="github">GitHub</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-overlay"></div>
+                    <img src="Pattern.png" alt="" height="150px" width="100%">
+                    <h3>Java Patterns Project</h3>
+                    <p>
+                        The Java Patterns Project is a console-based application built using core Java to generate
+                        various star, number, and alphabet patterns.
+                    </p>
+                    <div class="tech-stack">
+                        <span>Java</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Harshitaverma21/java-pattern-project" target="_blank" class="github">GitHub</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-overlay"></div>
+                    <img src="ecocult.jpg" alt="" height="150px" width="100%">
+                    <h3>Ecocult - Desktop Website</h3>
+                    <p>
+                        It showcases clean front-end development skills using HTML, CSS, and JavaScript while delivering
+                        meaningful environmental content.
+                    </p>
+                    <div class="tech-stack">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                       
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Harshitaverma21/Hackathon-Project" target="_blank" class="github">GitHub</a>
+                    </div>
+                </div>
+               <div class="project-card">
+                    <div class="project-overlay"></div>
+                    <img src="Ascii.png" alt="" height="150px" width="100%">
+                    <h3>Ascii Project</h3>
+                    <p>
+                        The Java Ascii Project is a console-based application built using core Java to generate
+                        various star, number, and alphabet patterns usingf the Ascii code.
+                    </p>
+                    <div class="tech-stack">
+                        <span>Java</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Harshitaverma21/Asciiproject2105.java" target="_blank" class="github">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <a id="d" href="https://www.dezyneecole.com/"> Dezyne College Ajmer</a><br>
+        <a href="tel:918696163955"><i class="fa fa-phone"></i></a>
+        <a href="https://github.com/Harshitaverma21"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/harshita-verma-787511373/"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https//wa.me//918696163955"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.snapchat.com/web"><i class="fa-brands fa-snapchat"></i></a>
+        <br>&copy;All Rights Reserved <br>Designed and Developed By Harshita Verma <br>
+
+    </footer>
+
+</body>
+
+</html>
